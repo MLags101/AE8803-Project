@@ -1,0 +1,11 @@
+remy_estimator_inputs:
+  ros__parameters:
+    # Standard deviations in m/s and rad/s. Tune from stationary and driven logs.
+    wheel_forward_stddev: 0.03
+    # Nonholonomic constraint: vy is reported as 0 with this uncertainty.
+    # Raise it if the wheels slip sideways in hard turns.
+    wheel_lateral_stddev: 0.02
+    wheel_yaw_stddev: 0.30
+    gyro_yaw_stddev: 0.04
+    max_sample_age: 0.25
+    require_encoder_sync: true

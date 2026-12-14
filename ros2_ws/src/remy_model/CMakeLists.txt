@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.8)
+project(remy_model)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+ament_python_install_package(${PROJECT_NAME})
+ament_get_python_install_dir(PYTHON_INSTALL_DIR)
+install(FILES remy_model/vehicle.yaml DESTINATION ${PYTHON_INSTALL_DIR}/remy_model)
+ament_package()

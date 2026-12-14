@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Convert fresh rover feedback into EKF twist measurements."""
+
+import math
+
+import rclpy
+from geometry_msgs.msg import TwistWithCovarianceStamped
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from remy_interfaces.msg import EncoderState
+from remy_model import load_vehicle
+from sensor_msgs.msg import Imu
+from tf2_ros import Buffer, TransformException, TransformListener
+
+
+class EstimatorInputs(Node):
+    def __init__(self):
+        super().__init__("remy_estimator_inputs")
+        vehicle = load_vehicle()
+        defaults = {
+            "base_frame": "base_footprint",
+            "wheel_radius": vehicle["wheel_radius"], "wheel_separation": vehicle["wheel_separation"],
+            "left_sign": 1, "right_sign": 1, "swap_left_right": False,
+            "gyro_bias": [0., 0., 0.],
+            "wheel_forward_stddev": .03, "wheel_lateral_stddev": .02, "wheel_yaw_stddev": .3, "gyro_yaw_stddev": .04,
+            "max_sample_age": .25, "require_encoder_sync": True,
+        }
+        for name, default in defaults.items():
+            self.declare_parameter(name, default)
+
+        def value(name):
+            return self.get_parameter(name).value
+
+        self.radius, self.separation = value("wheel_radius"), value("wheel_separation")
+        self.base_frame = value("base_frame")
+        self.signs = (value("left_sign"), value("right_sign"))
+        self.swap = value("swap_left_right")
+        self.bias = value("gyro_bias")
+        self.wheel_std = value("wheel_forward_stddev"), value("wheel_yaw_stddev")
+        self.lateral_std = value("wheel_lateral_stddev")
+        self.gyro_std = value("gyro_yaw_stddev")
+        self.max_age = value("max_sample_age")
+        self.require_sync = value("require_encoder_sync")
+        if (any(x <= 0 or not math.isfinite(x) for x in
+                (self.radius, self.separation, *self.wheel_std, self.lateral_std,
+                 self.gyro_std, self.max_age))
+                or any(x not in (-1, 1) for x in self.signs)
+                or len(self.bias) != 3 or not all(map(math.isfinite, self.bias))):
+            raise ValueError("Invalid estimator geometry, wheel signs, gyro bias or covariance")
+
+        self.last = {}
+        self.last_now = 0
+        # This node only looks up the fixed IMU mount.
+        self.buffer = Buffer()
+        self.listener = TransformListener(self.buffer, self)
+        self.wheel_pub = self.create_publisher(TwistWithCovarianceStamped, "/wheel_twist", 10)
+        self.gyro_pub = self.create_publisher(TwistWithCovarianceStamped, "/remy/gyro_twist", 10)
+        self.create_subscription(EncoderState, "/remy/encoders", self.encoders, qos_profile_sensor_data)
+        self.create_subscription(Imu, "/remy/asm330/imu_raw", self.imu, qos_profile_sensor_data)
+
+    def fresh(self, stream, stamp):
+        now = self.get_clock().now().nanoseconds
+        if now < self.last_now:
+            self.last.clear()
+        self.last_now = now
+        ns = stamp.nanoseconds
+        return ns > self.last.get(stream, 0) and 0 <= now - ns <= self.max_age*1e9
+
+    def twist(self, header, vx, yaw_rate, vx_variance, yaw_variance, vy_variance=0.):
+        message = TwistWithCovarianceStamped()
+        message.header.stamp = header.stamp
+        message.header.frame_id = self.base_frame
+        message.twist.twist.linear.x = float(vx)
+        message.twist.twist.angular.z = float(yaw_rate)
+        message.twist.covariance[0] = float(vx_variance)
+        # linear.y stays 0; a nonzero variance makes it a fused measurement.
+        message.twist.covariance[7] = float(vy_variance)
+        message.twist.covariance[35] = float(yaw_variance)
+        return message
+
+    def encoders(self, msg):
+        if ((self.require_sync and not msg.time_synchronized) or
+                not all(msg.valid) or not all(map(math.isfinite, msg.velocity_rad_s))):
+            return
+        stamp = Time.from_msg(msg.header.stamp)
+        if not self.fresh("wheel", stamp):
+            return
+        left, right = (speed*sign for speed, sign in zip(msg.velocity_rad_s, self.signs))
+        if self.swap:
+            left, right = right, left
+        velocity = self.radius*(left+right)/2
+        yaw_rate = self.radius*(right-left)/self.separation
+        self.wheel_pub.publish(self.twist(msg.header, velocity, yaw_rate,
+                                         self.wheel_std[0]**2, self.wheel_std[1]**2,
+                                         self.lateral_std**2))
+        self.last["wheel"] = stamp.nanoseconds
+
+    def imu(self, msg):
+        gyro = msg.angular_velocity
+        if (msg.angular_velocity_covariance[0] < 0 or not msg.header.frame_id or
+                not all(map(math.isfinite, (gyro.x, gyro.y, gyro.z)))):
+            return
+        stamp = Time.from_msg(msg.header.stamp)
+        if not self.fresh("gyro", stamp):
+            return
+        try:
+            transform = self.buffer.lookup_transform(self.base_frame, msg.header.frame_id, stamp)
+        except TransformException as error:
+            self.get_logger().warning(f"Waiting for IMU mount TF: {error}", throttle_duration_sec=5.)
+            return
+        q = transform.transform.rotation
+        x, y, z = (rate-bias for rate, bias in zip((gyro.x, gyro.y, gyro.z), self.bias))
+        yaw_rate = (2*(q.x*q.z-q.w*q.y)*x + 2*(q.y*q.z+q.w*q.x)*y
+                    + (1-2*(q.x*q.x+q.y*q.y))*z)
+        self.gyro_pub.publish(self.twist(msg.header, 0., yaw_rate, 0., self.gyro_std**2))
+        self.last["gyro"] = stamp.nanoseconds
+
+
+def main():
+    rclpy.init()
+    node = EstimatorInputs()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == "__main__":
+    main()

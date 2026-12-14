@@ -1,0 +1,418 @@
+[
+  {
+    "bag": "20261121_202818_095951_test1",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 19.06,
+    "samples": 119,
+    "first_tip_s": null,
+    "peak_tilt_deg": 7.636181663242397,
+    "peak_roll_pitch_rate_rad_s": 3.0130764168096675,
+    "peak_specific_force_m_s2": 22.487682272825598,
+    "longest_below_3_m_s2_s": 0.04,
+    "accel_clipped_samples": 5,
+    "onset_wheel_equivalent_m_s": 0.26376760520268844
+  },
+  {
+    "bag": "20261121_202818_095951_test1",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 67.88,
+    "samples": 179,
+    "first_tip_s": null,
+    "peak_tilt_deg": 2.6086853649804187,
+    "peak_roll_pitch_rate_rad_s": 0.9975012566957415,
+    "peak_specific_force_m_s2": 18.831153549027558,
+    "longest_below_3_m_s2_s": 0.02,
+    "accel_clipped_samples": 4,
+    "onset_wheel_equivalent_m_s": -0.30308788717100715
+  },
+  {
+    "bag": "20261121_203200_440262_test2",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 38.4,
+    "samples": 101,
+    "first_tip_s": null,
+    "peak_tilt_deg": 8.57235467671311,
+    "peak_roll_pitch_rate_rad_s": 1.3125080247248413,
+    "peak_specific_force_m_s2": 16.540357870369988,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 0,
+    "onset_wheel_equivalent_m_s": 0.0027419249878647954
+  },
+  {
+    "bag": "20261121_203200_440262_test2",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 47.58,
+    "samples": 104,
+    "first_tip_s": null,
+    "peak_tilt_deg": 7.981039141150603,
+    "peak_roll_pitch_rate_rad_s": 1.0070505170122521,
+    "peak_specific_force_m_s2": 16.19461436873326,
+    "longest_below_3_m_s2_s": 0.02,
+    "accel_clipped_samples": 2,
+    "onset_wheel_equivalent_m_s": 4.554220009055656e-47
+  },
+  {
+    "bag": "20261121_203304_241883_test3",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 12.06,
+    "samples": 129,
+    "first_tip_s": null,
+    "peak_tilt_deg": 7.873285307798783,
+    "peak_roll_pitch_rate_rad_s": 1.7361746059506205,
+    "peak_specific_force_m_s2": 17.5065170567309,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 2,
+    "onset_wheel_equivalent_m_s": 0.38596444610334774
+  },
+  {
+    "bag": "20261121_203347_581790_test4",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 33.56,
+    "samples": 102,
+    "first_tip_s": null,
+    "peak_tilt_deg": 1.2240863151047676,
+    "peak_roll_pitch_rate_rad_s": 0.2517115927962588,
+    "peak_specific_force_m_s2": 14.673045696321342,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 1,
+    "onset_wheel_equivalent_m_s": 0.38041666182381134
+  },
+  {
+    "bag": "20261121_203347_581790_test4",
+    "firmware": [
+      "56f1ca5380d73103"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 88.74,
+    "samples": 140,
+    "first_tip_s": null,
+    "peak_tilt_deg": 2.9665187268380824,
+    "peak_roll_pitch_rate_rad_s": 0.4976169620852361,
+    "peak_specific_force_m_s2": 14.893596277910481,
+    "longest_below_3_m_s2_s": 0.02,
+    "accel_clipped_samples": 1,
+    "onset_wheel_equivalent_m_s": -0.3280457779169413
+  },
+  {
+    "bag": "20261121_210034_993002_fulltest",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 32.72,
+    "samples": 129,
+    "first_tip_s": null,
+    "peak_tilt_deg": 8.00638953308509,
+    "peak_roll_pitch_rate_rad_s": 3.1712659286574043,
+    "peak_specific_force_m_s2": 24.81093289388552,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 14,
+    "onset_wheel_equivalent_m_s": 1.4026400704889306
+  },
+  {
+    "bag": "20261121_210034_993002_fulltest",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "tip",
+    "trigger_s": 141.38,
+    "samples": 433,
+    "first_tip_s": 0.3400000000000034,
+    "peak_tilt_deg": 120.30552242298965,
+    "peak_roll_pitch_rate_rad_s": 4.993042819860488,
+    "peak_specific_force_m_s2": 22.940101259533854,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 2,
+    "onset_wheel_equivalent_m_s": 1.3270112215916765
+  },
+  {
+    "bag": "20261121_211035_284451_realtest1",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 11.8,
+    "samples": 102,
+    "first_tip_s": null,
+    "peak_tilt_deg": 2.125988353743968,
+    "peak_roll_pitch_rate_rad_s": 1.0905723351490164,
+    "peak_specific_force_m_s2": 17.23730975446723,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 0,
+    "onset_wheel_equivalent_m_s": -0.18059979324729608
+  },
+  {
+    "bag": "20261121_211035_284451_realtest1",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "tip",
+    "trigger_s": 14.36,
+    "samples": 401,
+    "first_tip_s": 0.7400000000000002,
+    "peak_tilt_deg": 86.24905096026339,
+    "peak_roll_pitch_rate_rad_s": 4.196293695566655,
+    "peak_specific_force_m_s2": 24.648648591762765,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 3,
+    "onset_wheel_equivalent_m_s": 0.8647609963708804
+  },
+  {
+    "bag": "20261121_211035_284451_realtest1",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 42.74,
+    "samples": 101,
+    "first_tip_s": null,
+    "peak_tilt_deg": 3.8558454955993446,
+    "peak_roll_pitch_rate_rad_s": 1.4870943577608358,
+    "peak_specific_force_m_s2": 11.04131670651517,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 0,
+    "onset_wheel_equivalent_m_s": 0.02657779841405996
+  },
+  {
+    "bag": "20261121_212430_764174_speed1",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "tip",
+    "trigger_s": 10.82,
+    "samples": 647,
+    "first_tip_s": 0.35999999999999943,
+    "peak_tilt_deg": 92.73341017687517,
+    "peak_roll_pitch_rate_rad_s": 4.99325558525986,
+    "peak_specific_force_m_s2": 19.613701478775106,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 2,
+    "onset_wheel_equivalent_m_s": 1.1833625361984714
+  },
+  {
+    "bag": "20261121_212516_591069_speed2",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "tip",
+    "trigger_s": 8.58,
+    "samples": 496,
+    "first_tip_s": 1.2799999999999994,
+    "peak_tilt_deg": 82.15096835387898,
+    "peak_roll_pitch_rate_rad_s": 5.715431124852824,
+    "peak_specific_force_m_s2": 23.839044347558385,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 4,
+    "onset_wheel_equivalent_m_s": 0.4790948640828429
+  },
+  {
+    "bag": "20261121_212516_591069_speed2",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 27.32,
+    "samples": 111,
+    "first_tip_s": null,
+    "peak_tilt_deg": 6.4382902142889655,
+    "peak_roll_pitch_rate_rad_s": 2.2290460158520538,
+    "peak_specific_force_m_s2": 12.967852569999422,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 0,
+    "onset_wheel_equivalent_m_s": 0.49793421791069575
+  },
+  {
+    "bag": "20261121_212516_591069_speed2",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 32.4,
+    "samples": 157,
+    "first_tip_s": null,
+    "peak_tilt_deg": 15.484190322661494,
+    "peak_roll_pitch_rate_rad_s": 3.647699004509346,
+    "peak_specific_force_m_s2": 15.83938223641192,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 1,
+    "onset_wheel_equivalent_m_s": 0.16670457962069324
+  },
+  {
+    "bag": "20261121_212516_591069_speed2",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 40.82,
+    "samples": 128,
+    "first_tip_s": null,
+    "peak_tilt_deg": 6.868810444092716,
+    "peak_roll_pitch_rate_rad_s": 2.2413041793076824,
+    "peak_specific_force_m_s2": 15.637530353347165,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 1,
+    "onset_wheel_equivalent_m_s": 0.4371103976897343
+  },
+  {
+    "bag": "20261121_214450_494355_speed5",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 7.8,
+    "samples": 166,
+    "first_tip_s": null,
+    "peak_tilt_deg": 13.813884990004388,
+    "peak_roll_pitch_rate_rad_s": 3.250928144081346,
+    "peak_specific_force_m_s2": 25.650169153121315,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 9,
+    "onset_wheel_equivalent_m_s": 1.148126884079302
+  },
+  {
+    "bag": "20261121_214450_494355_speed5",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "tip",
+    "trigger_s": 26.66,
+    "samples": 265,
+    "first_tip_s": 1.7800000000000011,
+    "peak_tilt_deg": 108.24655156986225,
+    "peak_roll_pitch_rate_rad_s": 4.964127596184524,
+    "peak_specific_force_m_s2": 22.397753701725744,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 7,
+    "onset_wheel_equivalent_m_s": 1.3137649840367829
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "tip",
+    "trigger_s": 65.22,
+    "samples": 388,
+    "first_tip_s": 0.35999999999999943,
+    "peak_tilt_deg": 142.90073649184959,
+    "peak_roll_pitch_rate_rad_s": 4.961074015350103,
+    "peak_specific_force_m_s2": 22.78660124877777,
+    "longest_below_3_m_s2_s": 0.04,
+    "accel_clipped_samples": 7,
+    "onset_wheel_equivalent_m_s": 1.3355096365181258
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 76.74,
+    "samples": 106,
+    "first_tip_s": null,
+    "peak_tilt_deg": 1.5525472797646176,
+    "peak_roll_pitch_rate_rad_s": 1.3894740279464333,
+    "peak_specific_force_m_s2": 16.263780397816625,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 4,
+    "onset_wheel_equivalent_m_s": 0.7543547672404741
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 83.78,
+    "samples": 121,
+    "first_tip_s": null,
+    "peak_tilt_deg": 15.676227621322521,
+    "peak_roll_pitch_rate_rad_s": 4.45948881646375,
+    "peak_specific_force_m_s2": 27.218000907223722,
+    "longest_below_3_m_s2_s": 0.02,
+    "accel_clipped_samples": 5,
+    "onset_wheel_equivalent_m_s": 0.7176633510816823
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 87.98,
+    "samples": 126,
+    "first_tip_s": null,
+    "peak_tilt_deg": 15.161325733998513,
+    "peak_roll_pitch_rate_rad_s": 2.6041623617808196,
+    "peak_specific_force_m_s2": 13.795556636954846,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 0,
+    "onset_wheel_equivalent_m_s": 0.4442639922227497
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 91.48,
+    "samples": 121,
+    "first_tip_s": null,
+    "peak_tilt_deg": 4.59851964552742,
+    "peak_roll_pitch_rate_rad_s": 1.6167921952791127,
+    "peak_specific_force_m_s2": 18.385093861490773,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 0,
+    "onset_wheel_equivalent_m_s": 1.0878449980179277
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 94.48,
+    "samples": 204,
+    "first_tip_s": null,
+    "peak_tilt_deg": 12.613770094603995,
+    "peak_roll_pitch_rate_rad_s": 2.662606768420401,
+    "peak_specific_force_m_s2": 20.723808990372873,
+    "longest_below_3_m_s2_s": 0.0,
+    "accel_clipped_samples": 1,
+    "onset_wheel_equivalent_m_s": 0.0950868010512142
+  },
+  {
+    "bag": "20261121_214603_306075_speed6",
+    "firmware": [
+      "822b7dcdca63266b"
+    ],
+    "kind": "disturbance",
+    "trigger_s": 98.92,
+    "samples": 130,
+    "first_tip_s": null,
+    "peak_tilt_deg": 3.0613357723386794,
+    "peak_roll_pitch_rate_rad_s": 1.3638097422090272,
+    "peak_specific_force_m_s2": 18.419395847880967,
+    "longest_below_3_m_s2_s": 0.02,
+    "accel_clipped_samples": 1,
+    "onset_wheel_equivalent_m_s": 0.5224788188268916
+  }
+]

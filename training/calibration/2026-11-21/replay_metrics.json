@@ -1,0 +1,108 @@
+{
+  "previous_defaults": {
+    "one_step_normalized_rmse": 0.40069342958344756,
+    "rollout_normalized_rmse": 0.4229156060427732,
+    "rollout_position_rmse_m": 0.08853781238856599,
+    "rollout_forward_rmse_m_s": 0.19977066580256259,
+    "rollout_yaw_rmse_rad_s": 0.3676053308337331,
+    "rollout_wheel_rmse_rad_s": 6.311876467211487,
+    "start_brake": {
+      "accelerating": {
+        "windows": 7,
+        "forward_rmse_m_s": 0.2693446779076058,
+        "pitch_rmse_rad_s": 0.13425759933906195,
+        "measured_peak_pitch_rate_rad_s": 0.30565903702008135
+      },
+      "braking": {
+        "windows": 3,
+        "forward_rmse_m_s": 0.15373145011565878,
+        "pitch_rmse_rad_s": 0.1324655758220063,
+        "measured_peak_pitch_rate_rad_s": 0.09723029403867772
+      }
+    }
+  },
+  "speed_cap_only": {
+    "one_step_normalized_rmse": 0.08381955503773648,
+    "rollout_normalized_rmse": 0.07407514128657465,
+    "rollout_position_rmse_m": 0.05251596492818436,
+    "rollout_forward_rmse_m_s": 0.09164527879811415,
+    "rollout_yaw_rmse_rad_s": 0.3641555095981816,
+    "rollout_wheel_rmse_rad_s": 4.135139206439258,
+    "start_brake": {
+      "accelerating": {
+        "windows": 7,
+        "forward_rmse_m_s": 0.08898266787168951,
+        "pitch_rmse_rad_s": 0.17255648471484486,
+        "measured_peak_pitch_rate_rad_s": 0.30565903702008135
+      },
+      "braking": {
+        "windows": 3,
+        "forward_rmse_m_s": 0.11144253181487519,
+        "pitch_rmse_rad_s": 0.09080696184625613,
+        "measured_peak_pitch_rate_rad_s": 0.09723029403867772
+      }
+    }
+  },
+  "calibrated_motor": {
+    "one_step_normalized_rmse": 0.02991294412117202,
+    "rollout_normalized_rmse": 0.043800908115224725,
+    "rollout_position_rmse_m": 0.047186387449536044,
+    "rollout_forward_rmse_m_s": 0.07672996856322921,
+    "rollout_yaw_rmse_rad_s": 0.2580827141306763,
+    "rollout_wheel_rmse_rad_s": 1.6083979616477058,
+    "start_brake": {
+      "accelerating": {
+        "windows": 7,
+        "forward_rmse_m_s": 0.0933742093017171,
+        "pitch_rmse_rad_s": 0.15208663452432758,
+        "measured_peak_pitch_rate_rad_s": 0.30565903702008135
+      },
+      "braking": {
+        "windows": 3,
+        "forward_rmse_m_s": 0.07895054460091165,
+        "pitch_rmse_rad_s": 0.07405236190918935,
+        "measured_peak_pitch_rate_rad_s": 0.09723029403867772
+      }
+    }
+  },
+  "calibrated_motor_with_residual": {
+    "one_step_normalized_rmse": 0.028889303228703395,
+    "rollout_normalized_rmse": 0.035920009016473055,
+    "rollout_position_rmse_m": 0.03809015276151966,
+    "rollout_forward_rmse_m_s": 0.04595820148197118,
+    "rollout_yaw_rmse_rad_s": 0.25470134818471163,
+    "rollout_wheel_rmse_rad_s": 1.2604099588994284,
+    "start_brake": {
+      "accelerating": {
+        "windows": 7,
+        "forward_rmse_m_s": 0.05473326879479565,
+        "pitch_rmse_rad_s": 0.13999195392257022,
+        "measured_peak_pitch_rate_rad_s": 0.30565903702008135
+      },
+      "braking": {
+        "windows": 3,
+        "forward_rmse_m_s": 0.051483534723884866,
+        "pitch_rmse_rad_s": 0.11217334462420615,
+        "measured_peak_pitch_rate_rad_s": 0.09723029403867772
+      }
+    }
+  },
+  "test_tips": [
+    {
+      "bag": "20261121_214450_494355_speed5",
+      "peak_tilt_deg": 108.24655156986225,
+      "first_tip_s": 1.7800000000000011,
+      "first_zero_weight_s": 1.4199999570846558,
+      "zero_weight_samples_at_60_deg": 50,
+      "valid_samples_at_60_deg": 50
+    },
+    {
+      "bag": "20261121_214603_306075_speed6",
+      "peak_tilt_deg": 142.90073649184959,
+      "first_tip_s": 0.35999999999999943,
+      "first_zero_weight_s": 0.0,
+      "zero_weight_samples_at_60_deg": 231,
+      "valid_samples_at_60_deg": 231
+    }
+  ]
+}

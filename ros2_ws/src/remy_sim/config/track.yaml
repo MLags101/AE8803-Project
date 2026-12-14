@@ -1,0 +1,11 @@
+# Passage direction yaw: zero means cross toward +X. Five gates in order.
+opening: 0.55
+post_width: 0.06
+height: 0.60
+clearance: 0.02
+gates:
+  - {x: 1.0, y: 0.0, yaw: 0.0}
+  - {x: 2.3, y: 0.0, yaw: 0.0}
+  - {x: 3.2, y: 1.0, yaw: 1.5707963267948966}
+  - {x: 2.0, y: 2.0, yaw: 3.141592653589793}
+  - {x: 0.5, y: 1.5, yaw: -1.5707963267948966}

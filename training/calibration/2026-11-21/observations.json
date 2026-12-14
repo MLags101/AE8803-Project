@@ -1,0 +1,182 @@
+{
+  "wheel_response": {
+    "lag_s": 0.0,
+    "gains": [
+      1.019134563743479,
+      1.019891332555648
+    ],
+    "limit_rad_s": 42.33933194195006,
+    "rise_fit_s": 0.01500000000011797,
+    "braking_fit_s": 0.015000000000011348,
+    "time_constant_fit_floor_s": 0.015,
+    "acceleration_ceiling_fit_rad_s2": 134.76654299292778,
+    "fit_windows": 445,
+    "train_rmse_rad_s": 0.5482711026470687,
+    "validation_rmse_rad_s": 0.4939610193532479,
+    "test_rmse_rad_s": 0.3202368489152951
+  },
+  "runs": {
+    "fulltest": {
+      "bag": "20261121_210034_993002_fulltest",
+      "firmware": "822b7dcdca63266b",
+      "seconds": 153.76,
+      "authority_seconds": 29.22,
+      "disturbance_seconds": 7.0,
+      "eligible_seconds": 17.02,
+      "gyro_bias_rad_s": [
+        0.0010817706214145892,
+        0.010603939393833832,
+        -0.020456594495084194
+      ],
+      "gyro_noise_rad_s": [
+        0.000582825609856075,
+        0.0014800207374396186,
+        0.000662896339475413
+      ],
+      "battery_median_v": 16.2458553314209,
+      "encoder_delay_ms": 8.33099199999765,
+      "imu_delay_ms": 10.615352000016287,
+      "split": "train",
+      "lidar_segments": 4,
+      "rollout_windows": 13,
+      "transitions": 618,
+      "sustained_straight_lidar_m_s": 1.3552703922648373,
+      "lidar_forward_peak_m_s": 1.5660494805628045
+    },
+    "speed1": {
+      "bag": "20261121_212430_764174_speed1",
+      "firmware": "822b7dcdca63266b",
+      "seconds": 23.240000000000002,
+      "authority_seconds": 20.14,
+      "disturbance_seconds": 11.620000000000001,
+      "eligible_seconds": 3.88,
+      "gyro_bias_rad_s": [
+        0.0010924414542301617,
+        0.010679908510299551,
+        -0.020449066048774577
+      ],
+      "gyro_noise_rad_s": [
+        0.0006148982736431377,
+        0.0014659466305816736,
+        0.0007566258444113563
+      ],
+      "battery_median_v": 16.107118606567383,
+      "encoder_delay_ms": 8.956911999998596,
+      "imu_delay_ms": 11.158144000000147,
+      "split": "train",
+      "lidar_segments": 2,
+      "rollout_windows": 4,
+      "transitions": 142,
+      "sustained_straight_lidar_m_s": 1.3939167092324745,
+      "lidar_forward_peak_m_s": 1.4187721609104424
+    },
+    "speed2": {
+      "bag": "20261121_212516_591069_speed2",
+      "firmware": "822b7dcdca63266b",
+      "seconds": 854.9,
+      "authority_seconds": 851.64,
+      "disturbance_seconds": 14.96,
+      "eligible_seconds": 12.64,
+      "gyro_bias_rad_s": [
+        0.0009643673539598792,
+        0.010561189047197666,
+        -0.020552099070909564
+      ],
+      "gyro_noise_rad_s": [
+        0.0005681229494924573,
+        0.0013356551275486672,
+        0.0006360877438389981
+      ],
+      "battery_median_v": 16.062255859375,
+      "encoder_delay_ms": 8.467668000037065,
+      "imu_delay_ms": 10.739080000035983,
+      "split": "train",
+      "lidar_segments": 6,
+      "rollout_windows": 10,
+      "transitions": 449,
+      "sustained_straight_lidar_m_s": 0.9002001948753853,
+      "lidar_forward_peak_m_s": 0.9075081409066804
+    },
+    "realtest1": {
+      "bag": "20261121_211035_284451_realtest1",
+      "firmware": "822b7dcdca63266b",
+      "seconds": 46.480000000000004,
+      "authority_seconds": 34.2,
+      "disturbance_seconds": 10.4,
+      "eligible_seconds": 12.34,
+      "gyro_bias_rad_s": [
+        0.0010121630677378587,
+        0.010658031706780577,
+        -0.020575277127933306
+      ],
+      "gyro_noise_rad_s": [
+        0.0005899942478193429,
+        0.001688762619884653,
+        0.0008253380582405113
+      ],
+      "battery_median_v": 16.16178321838379,
+      "encoder_delay_ms": 8.228047999999433,
+      "imu_delay_ms": 11.089676000000548,
+      "split": "validation",
+      "lidar_segments": 4,
+      "rollout_windows": 10,
+      "transitions": 455,
+      "sustained_straight_lidar_m_s": 1.2498214037947775,
+      "lidar_forward_peak_m_s": 1.2526210613697946
+    },
+    "speed5": {
+      "bag": "20261121_214450_494355_speed5",
+      "firmware": "822b7dcdca63266b",
+      "seconds": 43.18,
+      "authority_seconds": 41.24,
+      "disturbance_seconds": 18.28,
+      "eligible_seconds": 16.36,
+      "gyro_bias_rad_s": [
+        0.0012993881065066863,
+        0.010579538862635815,
+        -0.020586570979210884
+      ],
+      "gyro_noise_rad_s": [
+        0.0005764390241106267,
+        0.0013495769228844086,
+        0.000602335339048729
+      ],
+      "battery_median_v": 15.956318855285645,
+      "encoder_delay_ms": 8.718919999999741,
+      "imu_delay_ms": 10.27623199999983,
+      "split": "test",
+      "lidar_segments": 5,
+      "rollout_windows": 15,
+      "transitions": 677,
+      "sustained_straight_lidar_m_s": 1.3756615584001008,
+      "lidar_forward_peak_m_s": 1.392944672080341
+    },
+    "speed6": {
+      "bag": "20261121_214603_306075_speed6",
+      "firmware": "822b7dcdca63266b",
+      "seconds": 104.52,
+      "authority_seconds": 100.64,
+      "disturbance_seconds": 18.38,
+      "eligible_seconds": 64.7,
+      "gyro_bias_rad_s": [
+        0.0013218693296099926,
+        0.010472421531218364,
+        -0.02056864453201841
+      ],
+      "gyro_noise_rad_s": [
+        0.0006227014537139226,
+        0.001331317223198653,
+        0.0024712885051541753
+      ],
+      "battery_median_v": 15.932567596435547,
+      "encoder_delay_ms": 8.292811999998762,
+      "imu_delay_ms": 11.00460800000036,
+      "split": "test",
+      "lidar_segments": 20,
+      "rollout_windows": 51,
+      "transitions": 2332,
+      "sustained_straight_lidar_m_s": 1.5462418751933837,
+      "lidar_forward_peak_m_s": 1.583493620974212
+    }
+  }
+}

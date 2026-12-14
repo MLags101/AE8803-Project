@@ -1,0 +1,39 @@
+# Shared nominal rover profile. SI units; base_link is the driven axle midpoint.
+# Copy this file and set REMY_VEHICLE_FILE=/absolute/path/vehicle.yaml to override
+# hardware and simulation together. Partial override files are supported.
+wheel_radius: 0.0325                # measured diameter approximately 65 mm
+wheel_separation: 0.195             # measured wheel-centre spacing approximately 195 mm
+
+# Provisional loaded chassis, EXCLUDING wheels and rear support.
+body_mass: 1.5
+# COM measured from the axle: X forward, Y left, Z up (not height above ground).
+com_x: -0.04
+com_y: 0.0
+com_z: 0.06
+# All zero: equivalent-box inertia about COM. Or set all three diagonals.
+ixx: 0.0
+iyy: 0.0
+izz: 0.0
+ixy: 0.0
+ixz: 0.0
+iyz: 0.0
+wheel_mu: 0.8
+gyro_noise: 0.002
+accel_noise: 0.03
+lidar_noise: 0.01
+stereo_baseline: 0.063
+
+# Provisional sensor mounts: translation [m], roll/pitch/yaw [rad].
+# board, lidar, zed are relative to base_link; the other three to board_link.
+board_xyz: [0.0, 0.0, 0.0]
+board_rpy: [0.0, 0.0, 0.0]
+asm330_xyz: [0.0, 0.0, 0.0]
+asm330_rpy: [0.0, 0.0, 0.0]
+lis2dux12_xyz: [0.0, 0.0, 0.0]
+lis2dux12_rpy: [0.0, 0.0, 0.0]
+battery_xyz: [0.0, 0.0, 0.0]
+battery_rpy: [0.0, 0.0, 0.0]
+lidar_xyz: [0.115, 0.0, 0.150]
+lidar_rpy: [0.0, 0.0, 0.0]
+zed_xyz: [0.185, 0.0, 0.145]
+zed_rpy: [0.0, 0.0, 0.0]

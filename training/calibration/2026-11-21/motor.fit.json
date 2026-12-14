@@ -1,0 +1,19 @@
+{
+  "candidates": 23,
+  "speed_cap_only": {
+    "one_step_normalized_rmse": 0.11078787707708089,
+    "rollout_normalized_rmse": 0.10147956618993416,
+    "rollout_position_rmse_m": 0.07510591709754702,
+    "rollout_forward_rmse_m_s": 0.1414064125467934,
+    "rollout_yaw_rmse_rad_s": 0.4450812987098001,
+    "rollout_wheel_rmse_rad_s": 5.699041886258792
+  },
+  "calibrated": {
+    "one_step_normalized_rmse": 0.03917077945677075,
+    "rollout_normalized_rmse": 0.056837823057270975,
+    "rollout_position_rmse_m": 0.058653045098849936,
+    "rollout_forward_rmse_m_s": 0.10719487222638929,
+    "rollout_yaw_rmse_rad_s": 0.2675515158615506,
+    "rollout_wheel_rmse_rad_s": 2.3190738649327685
+  }
+}

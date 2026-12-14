@@ -1,0 +1,193 @@
+<?xml version="1.0"?>
+<!--
+DESIGN LEDGER (SI; ROS body X forward, Y left, Z up; Gazebo Harmonic / ROS Jazzy)
+Source: remyURDF.gz rev 12; meshes/provenance.json records exact transforms/hashes.
+base_link: floating physical chassis, origin at driven axle midpoint. CAD +Y is
+forward (camera ahead, rear roller behind); CAD -X is left. Visual STL is already
+in this frame. No world joint or planar constraint. Wheels: CAD local meshes
+rotated into body-aligned joint frames, joint +Y makes positive speed forward.
+Caster: fixed low-friction spherical support approximates the rear roller; its
+drag and compliance are NOT a model of a detailed swivel caster.
+Geometry: measured axle separation approximately 0.195 m and radius 0.0325 m. Original CAD
+separation 0.19178 m and radius 0.0315 m are retained only as mesh provenance;
+wheel width 0.0265 m. Chassis box collision is a documented approximation; CAD
+visual includes attached equipment. Sensor positions and stereo baseline are
+provisional. Frame-only sensor/optical links intentionally omit inertia.
+Masses: assumed loaded chassis 1.5 kg, each wheel 0.08 kg, caster 0.04 kg. Archive
+ABS-derived masses are NOT used. Body COM and equivalent uniform-box dimensions
+are configurable; inertia formulas compute about COM unless measured overrides
+are supplied. Wheel inertia: uniform cylinder about Y; caster: uniform sphere.
+TF: root is base_link. No fixed base_footprint edge: support node or external
+estimator supplies the moving world/odom -> base_footprint -> base_link chain.
+All unmeasured dimensions, friction, mass, COM, inertia and motor limits must be
+calibrated before physical tipping limits can be inferred from this model.
+-->
+<robot name="remy" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="mesh_dir" default="$(find remy_sim)/meshes"/>
+  <xacro:arg name="controllers_file" default="$(find remy_sim)/config/controllers.yaml"/>
+  <xacro:arg name="contacts_library" default="libremy_sim_contacts.so"/>
+  <xacro:arg name="residual_enabled" default="false"/>
+  <xacro:arg name="residual_model_file" default=""/>
+  <xacro:arg name="residual_library" default="libremy_sim_residual.so"/>
+  <xacro:arg name="left_torque_limit" default="0.18"/>
+  <xacro:arg name="right_torque_limit" default="0.18"/>
+  <xacro:arg name="residual_timeout" default="0.25"/>
+  <xacro:arg name="gazebo" default="true"/>
+  <xacro:arg name="camera" default="true"/>
+  <xacro:arg name="depth" default="false"/>
+  <xacro:arg name="body_mass" default="1.5"/>
+  <xacro:arg name="com_x" default="-0.04"/>
+  <xacro:arg name="com_y" default="0.0"/>
+  <xacro:arg name="com_z" default="0.06"/>
+  <xacro:arg name="ixx" default="0.0"/>
+  <xacro:arg name="iyy" default="0.0"/>
+  <xacro:arg name="izz" default="0.0"/>
+  <xacro:arg name="ixy" default="0.0"/>
+  <xacro:arg name="ixz" default="0.0"/>
+  <xacro:arg name="iyz" default="0.0"/>
+  <xacro:arg name="wheel_radius" default="0.0325"/>
+  <xacro:arg name="wheel_separation" default="0.195"/>
+  <xacro:arg name="wheel_joint_velocity_limit" default="12.0"/>
+  <xacro:arg name="wheel_mu" default="0.8"/>
+  <xacro:arg name="gyro_noise" default="0.002"/>
+  <xacro:arg name="accel_noise" default="0.03"/>
+  <xacro:arg name="lidar_noise" default="0.01"/>
+  <xacro:arg name="stereo_baseline" default="0.063"/>
+  <xacro:arg name="board_xyz" default="0 0 0"/>
+  <xacro:arg name="board_rpy" default="0 0 0"/>
+  <xacro:arg name="asm330_xyz" default="0 0 0"/>
+  <xacro:arg name="asm330_rpy" default="0 0 0"/>
+  <xacro:arg name="lis2dux12_xyz" default="0 0 0"/>
+  <xacro:arg name="lis2dux12_rpy" default="0 0 0"/>
+  <xacro:arg name="battery_xyz" default="0 0 0"/>
+  <xacro:arg name="battery_rpy" default="0 0 0"/>
+  <xacro:arg name="lidar_xyz" default="0.115 0 0.150"/>
+  <xacro:arg name="lidar_rpy" default="0 0 0"/>
+  <xacro:arg name="zed_xyz" default="0.185 0 0.145"/>
+  <xacro:arg name="zed_rpy" default="0 0 0"/>
+  <xacro:property name="m" value="$(arg body_mass)"/>
+  <xacro:property name="R" value="$(arg wheel_radius)"/>
+  <xacro:property name="b" value="$(arg wheel_separation)"/>
+  <xacro:property name="baseline" value="$(arg stereo_baseline)"/>
+  <xacro:property name="Ixx" value="$(arg ixx)"/>
+  <xacro:property name="Iyy" value="$(arg iyy)"/>
+  <xacro:property name="Izz" value="$(arg izz)"/>
+  <material name="chassis_gray"><color rgba="0.35 0.39 0.44 1"/></material>
+  <material name="rubber"><color rgba="0.06 0.06 0.07 1"/></material>
+  <!-- Leave each URDF collision unnamed so SDFormat uses <link>_collision
+       and applies the link's Gazebo extensions to the generated collision. -->
+  <link name="base_link">
+    <visual><geometry><mesh filename="file://$(arg mesh_dir)/chassis.stl"/></geometry><material name="chassis_gray"/></visual>
+    <collision>
+      <origin xyz="-0.05 0 0.035"/><geometry><box size="0.20 0.165 0.055"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="$(arg com_x) $(arg com_y) $(arg com_z)"/>
+      <mass value="${m}"/>
+      <inertia ixx="${Ixx if Ixx > 0 else m*(0.165*0.165+0.10*0.10)/12}"
+               iyy="${Iyy if Iyy > 0 else m*(0.20*0.20+0.10*0.10)/12}"
+               izz="${Izz if Izz > 0 else m*(0.20*0.20+0.165*0.165)/12}"
+               ixy="$(arg ixy)" ixz="$(arg ixz)" iyz="$(arg iyz)"/>
+    </inertial>
+  </link>
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel_link">
+      <visual><geometry><mesh filename="file://$(arg mesh_dir)/${side}_wheel.stl" scale="${R/0.0315} 1 ${R/0.0315}"/></geometry><material name="rubber"/></visual>
+      <collision><origin rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="${R}" length="0.0265"/></geometry></collision>
+      <inertial><mass value="0.08"/><inertia ixx="${0.08*(3*R*R+0.0265*0.0265)/12}" iyy="${0.08*R*R/2}" izz="${0.08*(3*R*R+0.0265*0.0265)/12}" ixy="0" ixz="0" iyz="0"/></inertial>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${side}_wheel_link"/><origin xyz="0 ${y} 0"/>
+      <axis xyz="0 1 0"/><limit effort="1.0" velocity="$(arg wheel_joint_velocity_limit)"/><dynamics damping="0.0001" friction="0.0"/>
+    </joint>
+    <xacro:if value="$(arg gazebo)">
+      <gazebo reference="${side}_wheel_link">
+        <mu1>$(arg wheel_mu)</mu1><mu2>$(arg wheel_mu)</mu2>
+        <sensor name="${side}_contact" type="contact">
+          <always_on>true</always_on><update_rate>100</update_rate><topic>/sim/contact/${side}</topic>
+          <contact><collision>${side}_wheel_link_collision</collision></contact>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+  <xacro:wheel side="left" y="${b/2}"/>
+  <xacro:wheel side="right" y="${-b/2}"/>
+  <link name="caster_link">
+    <collision><geometry><sphere radius="0.0278"/></geometry></collision>
+    <!-- Caster appearance is already in the CAD chassis mesh. -->
+    <inertial><mass value="0.04"/><inertia ixx="${2*0.04*0.0278*0.0278/5}" iyy="${2*0.04*0.0278*0.0278/5}" izz="${2*0.04*0.0278*0.0278/5}" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="caster_joint" type="fixed"><parent link="base_link"/><child link="caster_link"/><origin xyz="-0.14 0 ${0.0278-R}"/></joint>
+  <xacro:macro name="frame" params="name parent xyz rpy">
+    <link name="${name}"/>
+    <joint name="${name}_joint" type="fixed"><parent link="${parent}"/><child link="${name}"/><origin xyz="${xyz}" rpy="${rpy}"/></joint>
+  </xacro:macro>
+  <xacro:macro name="camera_sensor" params="side y">
+    <gazebo reference="zed_camera_link">
+      <sensor name="${side}_camera" type="camera"><pose>0 ${y} 0 0 0 0</pose><always_on>true</always_on><update_rate>15</update_rate><topic>/sim/camera/${side}/image</topic><gz_frame_id>zed_${side}_camera_frame_optical</gz_frame_id>
+        <camera><horizontal_fov>1.2</horizontal_fov><image><width>640</width><height>360</height><format>R8G8B8</format></image><clip><near>0.05</near><far>12</far></clip><camera_info_topic>/sim/camera/${side}/camera_info</camera_info_topic></camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:frame name="board_link" parent="base_link" xyz="$(arg board_xyz)" rpy="$(arg board_rpy)"/>
+  <xacro:frame name="asm330_link" parent="board_link" xyz="$(arg asm330_xyz)" rpy="$(arg asm330_rpy)"/>
+  <xacro:frame name="lis2dux12_link" parent="board_link" xyz="$(arg lis2dux12_xyz)" rpy="$(arg lis2dux12_rpy)"/>
+  <xacro:frame name="battery_link" parent="board_link" xyz="$(arg battery_xyz)" rpy="$(arg battery_rpy)"/>
+  <xacro:frame name="lidar_link" parent="base_link" xyz="$(arg lidar_xyz)" rpy="$(arg lidar_rpy)"/>
+  <!-- Generic sensor plane just ahead of CAD lens face to avoid self-occlusion. -->
+  <xacro:frame name="zed_camera_link" parent="base_link" xyz="$(arg zed_xyz)" rpy="$(arg zed_rpy)"/>
+  <xacro:frame name="zed_left_camera_frame_optical" parent="zed_camera_link" xyz="0 ${baseline/2} 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+  <xacro:frame name="zed_right_camera_frame_optical" parent="zed_camera_link" xyz="0 ${-baseline/2} 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+  <xacro:if value="$(arg gazebo)">
+    <ros2_control name="RemySimulation" type="system">
+      <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+      <joint name="left_wheel_joint"><command_interface name="effort"><param name="min">-1.0</param><param name="max">1.0</param></command_interface><state_interface name="position"/><state_interface name="velocity"/><state_interface name="effort"/></joint>
+      <joint name="right_wheel_joint"><command_interface name="effort"><param name="min">-1.0</param><param name="max">1.0</param></command_interface><state_interface name="position"/><state_interface name="velocity"/><state_interface name="effort"/></joint>
+    </ros2_control>
+    <gazebo>
+      <plugin filename="$(arg contacts_library)" name="remy_sim::ContactReporter"/>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin"><parameters>$(arg controllers_file)</parameters><ros><namespace>/</namespace></ros></plugin>
+      <xacro:if value="$(arg residual_enabled)">
+        <plugin filename="$(arg residual_library)" name="remy_sim::ResidualDynamics">
+          <model_file>$(arg residual_model_file)</model_file>
+          <left_torque_limit>$(arg left_torque_limit)</left_torque_limit>
+          <right_torque_limit>$(arg right_torque_limit)</right_torque_limit>
+          <command_timeout>$(arg residual_timeout)</command_timeout>
+        </plugin>
+      </xacro:if>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>world</odom_frame><robot_base_frame>base_link</robot_base_frame><dimensions>3</dimensions>
+        <odom_publish_frequency>100</odom_publish_frequency><odom_topic>/sim/ground_truth/odom</odom_topic><tf_topic>/sim/internal/truth_tf_unused</tf_topic>
+      </plugin>
+    </gazebo>
+    <gazebo reference="caster_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <gazebo reference="caster_link"><mu1>0.001</mu1><mu2>0.001</mu2>
+      <sensor name="caster_contact" type="contact"><always_on>true</always_on><update_rate>100</update_rate><topic>/sim/contact/caster</topic><contact><collision>caster_link_collision</collision></contact></sensor>
+    </gazebo>
+    <gazebo reference="base_link">
+      <sensor name="body_contact" type="contact"><always_on>true</always_on><update_rate>100</update_rate><topic>/sim/contact/body</topic><contact><collision>base_link_collision</collision></contact></sensor>
+    </gazebo>
+    <gazebo reference="asm330_link">
+      <sensor name="board_imu" type="imu"><always_on>true</always_on><update_rate>100</update_rate><topic>/sim/internal/imu</topic><gz_frame_id>asm330_link</gz_frame_id>
+        <imu><angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>$(arg gyro_noise)</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>$(arg gyro_noise)</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>$(arg gyro_noise)</stddev></noise></z>
+        </angular_velocity><linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>$(arg accel_noise)</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>$(arg accel_noise)</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>$(arg accel_noise)</stddev></noise></z>
+        </linear_acceleration></imu>
+      </sensor>
+    </gazebo>
+    <gazebo reference="lidar_link">
+      <sensor name="ld19" type="gpu_lidar"><always_on>true</always_on><update_rate>10</update_rate><topic>/sim/internal/scan</topic><gz_frame_id>lidar_link</gz_frame_id>
+        <lidar><scan><horizontal><samples>720</samples><resolution>1</resolution><min_angle>-3.141592653589793</min_angle><max_angle>3.141592653589793</max_angle></horizontal></scan><range><min>0.05</min><max>12</max><resolution>0.01</resolution></range><noise type="gaussian"><mean>0</mean><stddev>$(arg lidar_noise)</stddev></noise></lidar>
+      </sensor>
+    </gazebo>
+    <xacro:if value="$(arg camera)"><xacro:camera_sensor side="left" y="${baseline/2}"/><xacro:camera_sensor side="right" y="${-baseline/2}"/></xacro:if>
+    <xacro:if value="$(arg depth)">
+      <gazebo reference="zed_camera_link"><sensor name="stereo_depth" type="depth_camera"><pose>0 ${baseline/2} 0 0 0 0</pose><always_on>true</always_on><update_rate>15</update_rate><topic>/sim/camera/depth</topic><gz_frame_id>zed_left_camera_frame_optical</gz_frame_id><camera><horizontal_fov>1.2</horizontal_fov><image><width>640</width><height>360</height><format>R_FLOAT32</format></image><clip><near>0.05</near><far>12</far></clip></camera></sensor></gazebo>
+    </xacro:if>
+  </xacro:if>
+</robot>

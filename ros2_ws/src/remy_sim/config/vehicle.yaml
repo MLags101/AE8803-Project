@@ -1,0 +1,4 @@
+# Optional simulation overrides. Shared defaults, including mass, COM and mounts:
+# ../../remy_model/remy_model/vehicle.yaml
+# Example: {body_mass: 1.8, com_z: 0.075, lidar_xyz: [0.1, 0.0, 0.14]}
+{}
