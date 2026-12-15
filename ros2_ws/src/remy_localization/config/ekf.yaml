@@ -10,11 +10,6 @@ ekf_filter_node:
     odom_frame: odom
     base_link_frame: base_footprint
     world_frame: odom
-    # Both inputs are already expressed in base_footprint. Fuse measured
-    # forward speed and yaw rates, without reusing integrated wheel pose.
-    # The wheel twist also carries vy = 0: a differential drive cannot slide
-    # sideways, and leaving Y unmeasured lets its covariance grow without bound
-    # (robot_localization reports that as an ERROR diagnostic).
     twist0: /wheel_twist
     twist0_config: [false, false, false,
                     false, false, false,
